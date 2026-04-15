@@ -1,0 +1,119 @@
+/* Page background */
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#74ebd5,#9face6);
+min-height:100vh;
+}
+
+/* Navbar styling */
+.navbar{
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Page headings */
+h2{
+text-align:center;
+margin-bottom:30px;
+color:#333;
+font-weight:bold;
+}
+
+/* Table styling */
+table{
+background:white;
+border-radius:8px;
+overflow:hidden;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Table header */
+th{
+background:#007bff;
+color:white;
+text-align:center;
+}
+
+/* Table rows */
+td{
+text-align:center;
+vertical-align:middle;
+}
+
+/* Row hover */
+tr:hover{
+background:#f1f5ff;
+transition:0.3s;
+}
+
+/* Form container */
+form{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+max-width:500px;
+margin:auto;
+}
+
+/* Form labels */
+label{
+font-weight:bold;
+margin-top:10px;
+}
+
+/* Inputs */
+input{
+border-radius:6px;
+padding:10px;
+border:1px solid #ccc;
+}
+
+/* Input focus effect */
+input:focus{
+border-color:#007bff;
+box-shadow:0 0 6px rgba(0,123,255,0.4);
+outline:none;
+}
+
+/* Buttons */
+.btn{
+border-radius:6px;
+transition:0.3s;
+}
+
+/* Button hover effect */
+.btn:hover{
+transform:translateY(-2px);
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Success message */
+.success-box{
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+text-align:center;
+max-width:400px;
+margin:auto;
+}
+
+/* Admin dashboard container */
+.admin-panel{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Links */
+a{
+text-decoration:none;
+font-weight:bold;
+}
+
+a:hover{
+color:#0056b3;
+}
+
+

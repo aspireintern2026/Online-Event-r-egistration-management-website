@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Event Details</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
+
+<a class="navbar-brand" href="/">EventSite</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="/">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/#about">About</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active" href="#">Event Details</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- 🔹 EVENT DETAILS -->
+<div class="container mt-5">
+
+<div class="card shadow p-4">
+
+<h2 class="text-center mb-3">{{ event.name }}</h2>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-6">
+<p><strong>📅 Date:</strong> {{ event.date }}</p>
+<p><strong>📍 Location:</strong> {{ event.location }}</p>
+</div>
+
+<div class="col-md-6">
+<p><strong>📝 Description:</strong></p>
+<p>{{ event.description }}</p>
+</div>
+
+</div>
+
+<hr>
+
+<div class="text-center mt-4">
+
+<a href="/register/{{ event.id }}" class="btn btn-primary me-2">Register Now</a>
+
+<a href="/" class="btn btn-secondary">Back to Events</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- 🔹 FOOTER -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+<p>© 2026 Event Management System</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

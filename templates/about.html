@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>About - Event Management</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
+
+<a class="navbar-brand" href="/">EventSite</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="/">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active" href="/about">About</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/#events">Events</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/admin">Admin</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- 🔹 ABOUT CONTENT -->
+<section class="container mt-5">
+
+<h2 class="text-center mb-5">About Our Event System</h2>
+
+<div class="row">
+
+<div class="col-md-6">
+<p>
+The Online Event Registration & Management System is a modern web application designed to simplify event organization and participation.
+Users can explore events, view details, and register quickly.
+</p>
+
+<p>
+It replaces manual processes with a digital system that ensures accuracy, speed, and convenience.
+All user data is stored securely using SQLite database.
+</p>
+</div>
+
+<div class="col-md-6">
+<p>
+Admins can manage events, monitor registrations, and export data easily.
+This system is useful for colleges, organizations, and event planners.
+</p>
+
+<p>
+Built using HTML, CSS, JavaScript, Bootstrap, Python Flask, and SQLite.
+</p>
+</div>
+
+</div>
+
+<!-- Feature Cards -->
+<div class="row mt-5 text-center">
+
+<div class="col-md-4">
+<div class="card p-3 shadow">
+<h5>👤 User Friendly</h5>
+<p>Easy event browsing and registration.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3 shadow">
+<h5>⚙ Admin Control</h5>
+<p>Manage events and participants easily.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3 shadow">
+<h5>💾 Data Storage</h5>
+<p>Secure and fast SQLite database.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- 🔹 FOOTER -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+<p>© 2026 Event Management System</p>
+</footer>
+
+</body>
+</html>

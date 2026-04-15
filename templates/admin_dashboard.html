@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Admin Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h2 class="text-center">Admin Dashboard</h2>
+
+@app.route('/dashboard')
+def dashboard():
+    if 'admin' not in session:
+        return redirect('/admin_login')
+
+    conn = get_db()
+    events = conn.execute("SELECT * FROM events").fetchall()
+
+    participants = conn.execute('''
+        SELECT participants.*, events.name as event_name
+        FROM participants
+        JOIN events ON participants.event_id = events.id
+    ''').fetchall()
+
+    conn.close()
+
+    return render_template("admin_dashboard.html", events=events, participants=participants)
+
+<div class="text-end mb-3">
+<a href="/export" class="btn btn-success">Download Data</a>
+</div>
+
+<!-- Add Event -->
+<div class="card p-3 mb-4 shadow">
+<h4>Add Event</h4>
+
+<form method="POST" action="/add_event">
+
+<input type="text" name="name" placeholder="Event Name" class="form-control mb-2" required>
+
+<input type="text" name="date" placeholder="Event Date" class="form-control mb-2" required>
+
+<input type="text" name="time" placeholder="Event Time" class="form-control mb-2" required>
+
+<textarea name="description" placeholder="Event Details" class="form-control mb-2"></textarea>
+
+<button class="btn btn-primary">Add Event</button>
+
+</form>
+</div>
+
+<!-- Events List -->
+<h4>Manage Events</h4>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Name</th>
+<th>Date</th>
+<th>Time</th>
+<th>Action</th>
+</tr>
+
+{% for e in events %}
+<tr>
+<td>{{e.name}}</td>
+<td>{{e.date}}</td>
+<td>{{e.time}}</td>
+<td>
+<a href="/delete_event/{{e.id}}" class="btn btn-danger btn-sm">Delete</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<!-- Participants -->
+<h4 class="mt-4">Registered Users</h4>
+
+<table class="table table-striped">
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Mobile</th>
+<th>Event</th>
+<th>Action</th>
+</tr>
+
+{% for p in participants %}
+<tr>
+<td>{{p.name}}</td>
+<td>{{p.email}}</td>
+<td>{{p.mobile}}</td>
+<td>{{p.event_name}}</td>
+
+<td>
+<a href="/delete_participant/{{p.id}}" class="btn btn-danger btn-sm">Delete</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<!-- 🔹 PARTICIPANTS SECTION -->
+<h4 class="mt-5">Registered Participants</h4>
+
+<div class="d-flex justify-content-between mb-3">
+<h5>Total Registrations: {{ participants|length }}</h5>
+
+<a href="/export" class="btn btn-success">
+⬇ Download CSV
+</a>
+</div>
+
+<table class="table table-bordered table-hover text-center">
+
+<thead class="table-dark">
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Mobile</th>
+<th>Event</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+{% for p in participants %}
+<tr>
+<td>{{p.id}}</td>
+<td>{{p.name}}</td>
+<td>{{p.email}}</td>
+<td>{{p.mobile}}</td>
+<td>{{p.event_name}}</td>
+<td>
+<a href="/delete_participant/{{p.id}}" class="btn btn-danger btn-sm">
+Delete
+</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+<!-- Send Update -->
+<div class="card p-3 mt-4 shadow">
+
+<h4>Send Event Update</h4>
+
+<form method="POST" action="/send_update">
+
+<textarea name="message" class="form-control mb-2" placeholder="Enter message for users"></textarea>
+
+<button class="btn btn-warning">Send Update</button>
+
+<a href="/logout" class="btn btn-danger mb-3">Logout</a>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

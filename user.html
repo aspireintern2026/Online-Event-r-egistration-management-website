@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>User Dashboard</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
+
+<a class="navbar-brand" href="/">EventSite</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link active" href="/user">Dashboard</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/">Events</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/about">About</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- 🔹 USER DASHBOARD -->
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">User Dashboard</h2>
+
+<!-- Notification -->
+<div class="alert alert-info text-center">
+🔔 You will receive updates about your registered events here.
+</div>
+
+<!-- EVENTS LIST -->
+<h4>Available Events</h4>
+
+<table class="table table-bordered table-hover">
+
+<tr class="table-dark text-center">
+<th>Event ID</th>
+<th>Event Name</th>
+<th>Date</th>
+<th>Location</th>
+<th>Action</th>
+</tr>
+
+{% for e in events %}
+<tr class="text-center">
+<td>{{e.id}}</td>
+<td>{{e.name}}</td>
+<td>{{e.date}}</td>
+<td>{{e.location}}</td>
+<td>
+<a href="/register/{{e.id}}" class="btn btn-primary btn-sm">Register</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<!-- USER REGISTRATIONS -->
+<h4 class="mt-5">My Registrations</h4>
+
+<table class="table table-striped">
+
+<tr>
+<th>Event ID</th>
+<th>Event Name</th>
+<th>Status</th>
+<th>Tracking</th>
+</tr>
+
+{% for r in registrations %}
+<tr>
+<td>{{r.event_id}}</td>
+<td>{{r.event_name}}</td>
+<td>
+<span class="badge bg-success">Registered</span>
+</td>
+<td>
+Tracking ID: EVT{{r.id}}
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+<!-- 🔹 FOOTER -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+<p>© 2026 Event Management System</p>
+</footer>
+
+</body>
+</html>
